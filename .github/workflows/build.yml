@@ -31,7 +31,7 @@ jobs:
           node-version: "20"
 
       - name: Install Tauri CLI
-        run: cargo install tauri-cli --version 2 --force
+        run: cargo install tauri-cli --version 2.0.0 --force
 
       # ---------------------------------------------------------------
       # Fetch mpv-dev-x86_64 from shinchiro/mpv-winbuild-cmake releases

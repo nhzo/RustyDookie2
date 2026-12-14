@@ -1,0 +1,112 @@
+name: Build RustyDookie (Windows x64)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  MPV_VERSION: "0.39.0"   # mpv-dev-x86_64 build from shinchiro/mpv-winbuild-cmake
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+          target: x86_64-pc-windows-msvc
+
+      - name: Install Node.js (for Tauri CLI)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Tauri CLI
+        run: cargo install tauri-cli --version 2 --force
+
+      # ---------------------------------------------------------------
+      # Fetch mpv-dev-x86_64 from shinchiro/mpv-winbuild-cmake releases
+      # ---------------------------------------------------------------
+      - name: Download mpv dev build
+        id: mpv-download
+        run: |
+          $api = "https://api.github.com/repos/shinchiro/mpv-winbuild-cmake/releases/latest"
+          $rel = Invoke-RestMethod -Uri $api -Headers @{Accept="application/vnd.github+json"}
+          $asset = $rel.assets | Where-Object { $_.name -like "*mpv-dev-x86_64*" }
+          if (-not $asset) { throw "mpv-dev-x86_64 asset not found" }
+          $url = $asset.browser_download_url
+          Write-Output "mpv asset: $($asset.name)"
+          Write-Output "mpv_url=$url" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          Invoke-WebRequest -Uri $url -OutFile mpv-dev.zip
+
+      - name: Extract mpv dev build
+        run: |
+          Expand-Archive -Path mpv-dev.zip -DestinationPath mpv-dev -Force
+          Get-ChildItem -Path mpv-dev -Recurse | Select-Object Name, FullName
+
+      - name: Generate mpv.lib from mpv.dll (dumpbin / lib.exe)
+        shell: cmd
+        run: |
+          set MPV_DIR=%CD%\mpv-dev
+          echo Looking for dll in: %MPV_DIR%
+          dir /s /b %MPV_DIR%\bin\mpv-2.dll > nul 2>&1 || dir /s /b %MPV_DIR%\mpv-2.dll > nul 2>&1 || dir /s /b %MPV_DIR%\libmpv-2.dll > nul 2>&1
+          for /f "delims=" %%i in ('dir /s /b %MPV_DIR%\mpv-2.dll ^2^>nul') do set "MPV_DLL=%%i"
+          for /f "delims=" %%i in ('dir /s /b %MPV_DIR%\libmpv-2.dll ^2^>nul') do set "MPV_DLL=%%i"
+          if not defined MPV_DLL (
+            echo ERROR: mpv-2.dll not found
+            exit /b 1
+          )
+          echo Found: %MPV_DLL%
+          set "MPV_LIB_DIR=%CD%\mpv-lib"
+          mkdir "%MPV_LIB_DIR%"
+          rem Use dumpbin to list exports, then lib.exe /DEF to create an import lib
+          set "DEF_FILE=%MPV_LIB_DIR%\mpv.def"
+          echo EXPORTS > "%DEF_FILE%"
+          "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\*\bin\Hostx64\x64\dumpbin.exe" /EXPORTS "%MPV_DLL%" | findstr /R /C:"[0-9] .* mpv_" | for /f "tokens=4" %%e in ('more') do echo %%e >> "%DEF_FILE%"
+          rem Fallback: if dumpbin path differs, locate vswhere
+          "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\*\bin\Hostx64\x64\lib.exe" /DEF:"%DEF_FILE%" /OUT:"%MPV_LIB_DIR%\mpv.lib" /MACHINE:X64
+          echo mpv.lib created at %MPV_LIB_DIR%\mpv.lib
+          dir "%MPV_LIB_DIR%\mpv.lib"
+
+      - name: Build with cargo-tauri
+        env:
+          RUSTFLAGS: "-L native=${{ github.workspace }}/mpv-lib"
+          LIBMPV_LIB_DIR: "${{ github.workspace }}/mpv-lib"
+        run: cargo tauri build
+
+      - name: Locate release exe
+        id: exe
+        run: |
+          $exe = Get-ChildItem -Path "target/release/bundle/msi/*.exe" -Recurse -ErrorAction SilentlyContinue
+          if (-not $exe) { $exe = Get-ChildItem -Path "target/release/*.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1 }
+          if (-not $exe) { throw "No exe found" }
+          Write-Output "exe_path=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - name: Assemble portable package
+        run: |
+          mkdir package
+          Copy-Item -Path "${{ steps.exe.outputs.exe_path }}" -Destination package/RustyDookie.exe
+          # Copy libmpv-2.dll next to the exe for portable use
+          $dll = Get-ChildItem -Path "mpv-dev" -Filter "mpv-2.dll" -Recurse | Select-Object -First 1
+          if (-not $dll) { $dll = Get-ChildItem -Path "mpv-dev" -Filter "libmpv-2.dll" -Recurse | Select-Object -First 1 }
+          Copy-Item -Path $dll.FullName -Destination package/libmpv-2.dll
+          Copy-Item -Path "README.md" -Destination package/README.md
+          Get-ChildItem -Path package
+
+      - name: Zip portable package
+        run: Compress-Archive -Path package\* -DestinationPath RustyDookie-Windows-x64.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RustyDookie-Windows-x64
+          path: RustyDookie-Windows-x64.zip

@@ -1,0 +1,360 @@
+/* ==========================================================================
+   RustyDookie — Theme system (15 themes)
+   Select via `data-theme="<name>"` on #app. Each theme is a CSS variable
+   block consumed by main.css.
+   ========================================================================== */
+
+:root {
+  /* shared base (applied to every theme unless overridden) */
+  --radius: 10px;
+  --radius-sm: 6px;
+  --transition: 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- 1. midnight ---------- */
+#app[data-theme="midnight"] {
+  --bg: #0b0d14;
+  --surface: #131722;
+  --surface-elev: #1b202e;
+  --text: #e8eaf2;
+  --text-dim: #8b93a7;
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --control-bg: #1e2330;
+  --control-border: #2d3448;
+  --seekbar-bg: #232a3a;
+  --seekbar-fill: #6366f1;
+  --topbar-bg: rgba(11, 13, 20, 0.85);
+  --controlbar-bg: rgba(11, 13, 20, 0.85);
+  --sidebar-bg: #131722;
+  --popover-bg: #1b202e;
+  --border: #242b3b;
+  --hover-bg: #232a3a;
+  --active-bg: #31384c;
+  --shadow: 0 10px 30px rgba(2, 4, 12, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+/* ---------- 2. neon ---------- */
+#app[data-theme="neon"] {
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --surface-elev: #111111;
+  --text: #00ff41;
+  --text-dim: #4ade80;
+  --accent: #00ff41;
+  --accent-hover: #3cff6e;
+  --control-bg: #111111;
+  --control-border: #00ff41;
+  --seekbar-bg: #111111;
+  --seekbar-fill: #00ff41;
+  --topbar-bg: rgba(0, 0, 0, 0.8);
+  --controlbar-bg: rgba(0, 0, 0, 0.8);
+  --sidebar-bg: #0a0a0a;
+  --popover-bg: #111111;
+  --border: #00ff41;
+  --hover-bg: #1a1a1a;
+  --active-bg: #222222;
+  --shadow: 0 0 20px rgba(0, 255, 65, 0.15), 0 0 0 1px rgba(0, 255, 65, 0.35);
+}
+
+/* ---------- 3. aurora ---------- */
+#app[data-theme="aurora"] {
+  --bg: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  --surface: rgba(15, 12, 41, 0.7);
+  --surface-elev: rgba(20, 18, 50, 0.8);
+  --text: #e0e7ff;
+  --text-dim: #a5b4fc;
+  --accent: #8b5cf6;
+  --accent-hover: #a78bfa;
+  --control-bg: rgba(20, 18, 50, 0.6);
+  --control-border: rgba(139, 92, 246, 0.4);
+  --seekbar-bg: rgba(30, 27, 70, 0.6);
+  --seekbar-fill: #8b5cf6;
+  --topbar-bg: rgba(15, 12, 41, 0.75);
+  --controlbar-bg: rgba(15, 12, 41, 0.75);
+  --sidebar-bg: rgba(15, 12, 41, 0.8);
+  --popover-bg: rgba(20, 18, 50, 0.85);
+  --border: rgba(139, 92, 246, 0.3);
+  --hover-bg: rgba(139, 92, 246, 0.15);
+  --active-bg: rgba(139, 92, 246, 0.3);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- 4. void ---------- */
+#app[data-theme="void"] {
+  --bg: #050505;
+  --surface: #0c0c0c;
+  --surface-elev: #121212;
+  --text: #e5e5e5;
+  --text-dim: #737373;
+  --accent: #ffffff;
+  --accent-hover: #e5e5e5;
+  --control-bg: #0f0f0f;
+  --control-border: #262626;
+  --seekbar-bg: #1a1a1a;
+  --seekbar-fill: #ffffff;
+  --topbar-bg: rgba(5, 5, 5, 0.85);
+  --controlbar-bg: rgba(5, 5, 5, 0.85);
+  --sidebar-bg: #0c0c0c;
+  --popover-bg: #121212;
+  --border: #202020;
+  --hover-bg: #1a1a1a;
+  --active-bg: #2a2a2a;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- 5. crimson ---------- */
+#app[data-theme="crimson"] {
+  --bg: #0f0608;
+  --surface: #170a0d;
+  --surface-elev: #1f0f13;
+  --text: #ffe4e6;
+  --text-dim: #c48b97;
+  --accent: #dc2626;
+  --accent-hover: #ef4444;
+  --control-bg: #1d0f12;
+  --control-border: #4a2a30;
+  --seekbar-bg: #1d0f12;
+  --seekbar-fill: #dc2626;
+  --topbar-bg: rgba(15, 6, 8, 0.85);
+  --controlbar-bg: rgba(15, 6, 8, 0.85);
+  --sidebar-bg: #170a0d;
+  --popover-bg: #1f0f13;
+  --border: #3e252b;
+  --hover-bg: #2a161a;
+  --active-bg: #3d1d24;
+  --shadow: 0 10px 30px rgba(4, 1, 2, 0.55);
+}
+
+/* ---------- 6. emerald ---------- */
+#app[data-theme="emerald"] {
+  --bg: #040906;
+  --surface: #0a120d;
+  --surface-elev: #0f1a15;
+  --text: #d1fae5;
+  --text-dim: #6ee7b7;
+  --accent: #10b981;
+  --accent-hover: #34d399;
+  --control-bg: #0d1913;
+  --control-border: #1f4e38;
+  --seekbar-bg: #0d1913;
+  --seekbar-fill: #10b981;
+  --topbar-bg: rgba(4, 9, 6, 0.85);
+  --controlbar-bg: rgba(4, 9, 6, 0.85);
+  --sidebar-bg: #0a120d;
+  --popover-bg: #0f1a15;
+  --border: #235b42;
+  --hover-bg: #162b21;
+  --active-bg: #1f4e38;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- 7. cobalt ---------- */
+#app[data-theme="cobalt"] {
+  --bg: #050a14;
+  --surface: #0c1420;
+  --surface-elev: #121c2a;
+  --text: #dbeafe;
+  --text-dim: #93c5fd;
+  --accent: #1d4ed8;
+  --accent-hover: #3b82f6;
+  --control-bg: #0f1a2a;
+  --control-border: #1e3a8a;
+  --seekbar-bg: #0f1a2a;
+  --seekbar-fill: #1d4ed8;
+  --topbar-bg: rgba(5, 10, 20, 0.85);
+  --controlbar-bg: rgba(5, 10, 20, 0.85);
+  --sidebar-bg: #0c1420;
+  --popover-bg: #121c2a;
+  --border: #1e3a8a;
+  --hover-bg: #172a41;
+  --active-bg: #1e3a8a;
+  --shadow: 0 10px 30px rgba(1, 3, 8, 0.6);
+}
+
+/* ---------- 8. amethyst ---------- */
+#app[data-theme="amethyst"] {
+  --bg: #0d0514;
+  --surface: #160a20;
+  --surface-elev: #1d0f2a;
+  --text: #f3e8ff;
+  --text-dim: #c4b5fd;
+  --accent: #a855f7;
+  --accent-hover: #c084fc;
+  --control-bg: #190d26;
+  --control-border: #5b21b6;
+  --seekbar-bg: #190d26;
+  --seekbar-fill: #a855f7;
+  --topbar-bg: rgba(13, 5, 20, 0.85);
+  --controlbar-bg: rgba(13, 5, 20, 0.85);
+  --sidebar-bg: #160a20;
+  --popover-bg: #1d0f2a;
+  --border: #4c1d95;
+  --hover-bg: #261436;
+  --active-bg: #5b21b6;
+  --shadow: 0 10px 30px rgba(2, 0, 6, 0.55);
+}
+
+/* ---------- 9. obsidian ---------- */
+#app[data-theme="obsidian"] {
+  --bg: #121212;
+  --surface: #1c1c1c;
+  --surface-elev: #242424;
+  --text: #e5e5e5;
+  --text-dim: #a3a3a3;
+  --accent: #a1a1aa;
+  --accent-hover: #d4d4d8;
+  --control-bg: #1f1f1f;
+  --control-border: #3f3f46;
+  --seekbar-bg: #2a2a2a;
+  --seekbar-fill: #a1a1aa;
+  --topbar-bg: rgba(18, 18, 18, 0.85);
+  --controlbar-bg: rgba(18, 18, 18, 0.85);
+  --sidebar-bg: #1c1c1c;
+  --popover-bg: #242424;
+  --border: #3f3f46;
+  --hover-bg: #2a2a2a;
+  --active-bg: #3f3f46;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+}
+
+/* ---------- 10. plasma ---------- */
+#app[data-theme="plasma"] {
+  --bg: linear-gradient(135deg, #0a0a0a, #2d1b3e);
+  --surface: rgba(10, 10, 10, 0.75);
+  --surface-elev: rgba(20, 18, 40, 0.8);
+  --text: #fcd34d;
+  --text-dim: #fbbf24;
+  --accent: #fb923c;
+  --accent-hover: #fdba74;
+  --control-bg: rgba(20, 18, 40, 0.6);
+  --control-border: rgba(251, 146, 60, 0.4);
+  --seekbar-bg: rgba(30, 20, 40, 0.6);
+  --seekbar-fill: #fb923c;
+  --topbar-bg: rgba(10, 10, 10, 0.8);
+  --controlbar-bg: rgba(10, 10, 10, 0.8);
+  --sidebar-bg: rgba(10, 10, 10, 0.8);
+  --popover-bg: rgba(20, 18, 40, 0.85);
+  --border: rgba(251, 146, 60, 0.3);
+  --hover-bg: rgba(251, 146, 60, 0.15);
+  --active-bg: rgba(251, 146, 60, 0.3);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- 11. frost (light) ---------- */
+#app[data-theme="frost"] {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-elev: #f8fafc;
+  --text: #0f172a;
+  --text-dim: #475569;
+  --accent: #2563eb;
+  --accent-hover: #3b82f6;
+  --control-bg: #f8fafc;
+  --control-border: #cbd5e1;
+  --seekbar-bg: #e2e8f0;
+  --seekbar-fill: #2563eb;
+  --topbar-bg: rgba(241, 245, 249, 0.85);
+  --controlbar-bg: rgba(241, 245, 249, 0.85);
+  --sidebar-bg: #ffffff;
+  --popover-bg: #ffffff;
+  --border: #cbd5e1;
+  --hover-bg: #e2e8f0;
+  --active-bg: #cbd5e1;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- 12. ember ---------- */
+#app[data-theme="ember"] {
+  --bg: #0f0602;
+  --surface: #190b03;
+  --surface-elev: #241005;
+  --text: #fed7aa;
+  --text-dim: #fdba74;
+  --accent: #f97316;
+  --accent-hover: #fb923c;
+  --control-bg: #1c0f05;
+  --control-border: #c2410c;
+  --seekbar-bg: #1c0f05;
+  --seekbar-fill: #f97316;
+  --topbar-bg: rgba(15, 6, 2, 0.85);
+  --controlbar-bg: rgba(15, 6, 2, 0.85);
+  --sidebar-bg: #190b03;
+  --popover-bg: #241005;
+  --border: #9a3412;
+  --hover-bg: #301807;
+  --active-bg: #c2410c;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- 13. slate ---------- */
+#app[data-theme="slate"] {
+  --bg: #0b0e11;
+  --surface: #12161b;
+  --surface-elev: #191e25;
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --accent: #475569;
+  --accent-hover: #64748b;
+  --control-bg: #171e26;
+  --control-border: #334155;
+  --seekbar-bg: #171e26;
+  --seekbar-fill: #475569;
+  --topbar-bg: rgba(11, 14, 17, 0.85);
+  --controlbar-bg: rgba(11, 14, 17, 0.85);
+  --sidebar-bg: #12161b;
+  --popover-bg: #191e25;
+  --border: #334155;
+  --hover-bg: #222e38;
+  --active-bg: #334155;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- 14. neon-cyan ---------- */
+#app[data-theme="neon-cyan"] {
+  --bg: #000408;
+  --surface: #04090f;
+  --surface-elev: #081018;
+  --text: #22d3ee;
+  --text-dim: #67e8f9;
+  --accent: #06b6d4;
+  --accent-hover: #22d3ee;
+  --control-bg: #0b121b;
+  --control-border: #0891b2;
+  --seekbar-bg: #0b121b;
+  --seekbar-fill: #06b6d4;
+  --topbar-bg: rgba(0, 4, 8, 0.85);
+  --controlbar-bg: rgba(0, 4, 8, 0.85);
+  --sidebar-bg: #04090f;
+  --popover-bg: #081018;
+  --border: #0e7490;
+  --hover-bg: #101c28;
+  --active-bg: #0891b2;
+  --shadow: 0 0 20px rgba(6, 182, 212, 0.15), 0 0 0 1px rgba(6, 182, 212, 0.35);
+}
+
+/* ---------- 15. deep-space ---------- */
+#app[data-theme="deep-space"] {
+  --bg: #030508;
+  --surface: #070a10;
+  --surface-elev: #0b1018;
+  --text: #c7d2fe;
+  --text-dim: #818cf8;
+  --accent: #4f46e5;
+  --accent-hover: #6366f1;
+  --control-bg: #0d131d;
+  --control-border: #3730a3;
+  --seekbar-bg: #0d131d;
+  --seekbar-fill: #4f46e5;
+  --topbar-bg: rgba(3, 5, 8, 0.85);
+  --controlbar-bg: rgba(3, 5, 8, 0.85);
+  --sidebar-bg: #070a10;
+  --popover-bg: #0b1018;
+  --border: #312e81;
+  --hover-bg: #151c29;
+  --active-bg: #3730a3;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}

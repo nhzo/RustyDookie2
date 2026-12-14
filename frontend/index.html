@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RustyDookie</title>
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <div id="app" data-theme="midnight">
+
+    <!-- Top bar: filename + window controls, auto-hides on idle -->
+    <header id="topbar">
+      <div class="tb-brand">RustyDookie</div>
+      <div id="tb-filename" class="tb-filename" title="">No file loaded</div>
+      <div class="tb-spacer"></div>
+      <div class="tb-controls">
+        <button id="btn-min" title="Minimize">&#9633;</button>
+        <button id="btn-max" title="Maximize">&#9655;</button>
+        <button id="btn-close" title="Close">&#10006;</button>
+      </div>
+    </header>
+
+    <div id="shell">
+      <!-- Collapsible playlist sidebar -->
+      <aside id="sidebar" class="closed">
+        <div class="side-header">
+          <div class="side-title">Playlist</div>
+          <button id="btn-toggle-playlist" title="Collapse playlist">&#10006;</button>
+        </div>
+        <div class="side-toolbar">
+          <button id="btn-shuffle" title="Shuffle">&#x1F500;</button>
+          <button id="btn-loop" title="Loop">&#x1F501;</button>
+          <button id="btn-open-folder" title="Open Folder">&#x1F4C2;</button>
+        </div>
+        <div id="playlist-list" class="playlist-list"></div>
+        <div id="playlist-empty" class="playlist-empty">No items</div>
+      </aside>
+
+      <!-- Main content: video + controls -->
+      <main id="main">
+        <div id="video-container">
+          <!-- mpv render-context target would live here; a <video> element
+               provides immediate visual playback while the Rust libmpv backend
+               drives decode, hwdec, and track selection. -->
+          <video id="video-output" playsinline muted></video>
+          <div id="video-overlay">
+            <div id="welcome">
+              <div class="welcome-icon">&#127917;</div>
+              <div class="welcome-title">RustyDookie</div>
+              <div class="welcome-sub">Open a file or folder to begin</div>
+              <div class="welcome-actions">
+                <button class="btn welcome-btn" id="btn-open-file">Open File</button>
+                <button class="btn welcome-btn" id="btn-open-folder2">Open Folder</button>
+              </div>
+              <div id="welcome-recent" class="welcome-recent">
+                <div class="recent-label">Recent Files</div>
+                <div id="recent-list" class="recent-list">—</div>
+              </div>
+            </div>
+            <div id="big-play" class="hidden">
+              <div class="big-play-glow"></div>
+              <div class="big-play-tri"></div>
+            </div>
+            <div id="osd" class="osd hidden"></div>
+          </div>
+        </div>
+
+        <!-- Bottom control bar, floats when mouse idle during playback -->
+        <footer id="controlbar">
+          <div class="cb-left">
+            <button id="btn-play-pause" class="cb-iconbtn" title="Play/Pause (Space)">&#9658;</button>
+            <button id="btn-stop" class="cb-iconbtn" title="Stop">&#10007;</button>
+            <div class="cb-seek-wrap">
+              <span id="tb-time" class="cb-time">0:00</span>
+              <input id="sb-seek" type="range" min="0" max="100" value="0" class="cb-seek" />
+              <span id="tb-duration" class="cb-time">0:00</span>
+            </div>
+          </div>
+          <div class="cb-center">
+            <button id="btn-prev" class="cb-iconbtn" title="Previous (Left)">&#9668;</button>
+            <button id="btn-next" class="cb-iconbtn" title="Next (Right)">&#9658;&#xFE0F;</button>
+          </div>
+          <div class="cb-right">
+            <div class="cb-volwrap">
+              <button id="btn-mute" class="cb-iconbtn" title="Mute (M)">&#128266;</button>
+              <input id="sb-volume" type="range" min="0" max="100" value="100" class="cb-vol" />
+            </div>
+            <div class="cb-speedwrap">
+              <span class="cb-lbl">Speed</span>
+              <button id="btn-speed-minus" class="cb-smallbtn">&#8722;</button>
+              <span id="tb-speed" class="cb-val">1x</span>
+              <button id="btn-speed-plus" class="cb-smallbtn">&#43;</button>
+            </div>
+            <button id="btn-tracks" class="cb-iconbtn" title="Tracks / Subtitles">&#128214;</button>
+            <button id="btn-fullscreen" class="cb-iconbtn" title="Fullscreen (F / dbl-click)">&#10230;</button>
+            <button id="btn-playlist" class="cb-iconbtn" title="Playlist">&#9776;</button>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Track / subtitle / speed popover -->
+    <div id="popover" class="popover hidden">
+      <div class="popover-inner">
+        <div class="pop-section">
+          <div class="pop-label">Audio Track</div>
+          <div id="pop-audio" class="pop-list"></div>
+        </div>
+        <div class="pop-section">
+          <div class="pop-label">Subtitle Track</div>
+          <div id="pop-sub" class="pop-list"></div>
+        </div>
+        <div class="pop-section">
+          <div class="pop-label">Subtitle Delay</div>
+          <div class="pop-row">
+            <button id="pop-sub-delay-minus" class="pop-btn">&#8722;</button>
+            <span id="pop-sub-delay-val" class="pop-val">0 ms</span>
+            <button id="pop-sub-delay-plus" class="pop-btn">&#43;</button>
+          </div>
+        </div>
+        <div class="pop-section">
+          <div class="pop-label">Theme</div>
+          <div id="pop-themes" class="pop-themes"></div>
+        </div>
+        <button id="pop-close" class="pop-close">Done</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

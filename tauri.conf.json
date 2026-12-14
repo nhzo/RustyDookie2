@@ -1,0 +1,104 @@
+{
+  "$schema": "https://schemas.tauri.dev/schema.json",
+  "productName": "RustyDookie",
+  "version": "0.1.0",
+  "identifier": "com.rustydookie.app",
+  "build": {
+    "frontendDist": "frontend",
+    "devPath": "http://localhost:1420",
+    "beforeDevCommand": "",
+    "beforeBuildCommand": ""
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "RustyDookie",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 900,
+        "minHeight": 600,
+        "resizable": true,
+        "fullscreen": false,
+        "decorations": true,
+        "transparent": false,
+        "alwaysOnTop": false,
+        "skipTaskbar": false,
+        "singleInstance": true,
+        "maximizable": true,
+        "minimizable": true,
+        "closable": true,
+        "focus": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' 'unsafe-inline' 'unsafe-eval' data:;"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [],
+    "resources": [],
+    "externalBin": [],
+    "copyright": "Copyright (c) 2026 RustyDookie",
+    "category": "Media",
+    "shortDescription": "Fast, lightweight media player powered by Tauri 2 and libmpv",
+    "longDescription": "RustyDookie is a modern, zero-telemetry Windows Media Player replacement built with Tauri 2 (Rust + TypeScript) and libmpv for universal format playback with hardware decoding.",
+    "debounceMs": 0,
+    "macOS": {
+      "entitlements": null,
+      "exceptionDomains": [],
+      "signingIdentity": null,
+      "providesActivationPolicy": false,
+      "com.apple.security.computer-library.user": false
+    },
+    "windows": {
+      "certificateThumbprint": null,
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "",
+      "webviewInstallMode": "offline",
+      "webviewInstallLanguage": "en-US",
+      "msiFeatures": {
+        "registerFileExtension": true,
+        "addToStartMenu": false,
+        "createDesktopShortcut": false,
+        "associateWithDirectory": true
+      },
+      "wix": {
+        "language": "en-US",
+        "ui": true,
+        "keepCache": false,
+        "additionalFlags": ""
+      }
+    },
+    "linux": {
+      "deb": {
+        "depends": [],
+        "dataDir": "share"
+      },
+      "rpm": {},
+      "appimage": {}
+    }
+  },
+  "permissions": [
+    "core:path:allow-home",
+    "core:path:allow-documents",
+    "core:path:allow-downloads",
+    "core:path:allow-temp-dir",
+    "core:fs:read-all",
+    "core:fs:write-all",
+    "core:fs:read-text-file",
+    "core:fs:write-text-file",
+    "core:shell:execute",
+    "core:shell:open",
+    "core:window:start-dragging",
+    "core:window:minimize",
+    "core:window:maximize",
+    "core:window:unmaximize",
+    "core:window:close",
+    "core:global-shortcut:all",
+    "core:notification:all",
+    "core:dialog:all",
+    "core:http:all"
+  ]
+}
